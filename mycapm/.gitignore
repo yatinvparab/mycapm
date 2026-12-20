@@ -8,6 +8,7 @@ gen/
 default-*.json
 *.sqlite
 
+
 # MTA
 mta_archives/
 *_mta_build_tmp
@@ -18,3 +19,4 @@ mta_archives/
 
 # @cap-js/cds-typer
 @cds-models
+*.sqlite-*

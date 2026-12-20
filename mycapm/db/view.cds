@@ -47,7 +47,8 @@ context views {
 
     define view ![ticketItemView] as
         select from operations.serviceTicketItem {
-            key parent.ticket_number                   as ![TicketNumber],
+            key ID                                     as ![ItemID],
+                parent.ticket_number                   as ![TicketNumber],
                 parent.customer_guid.customer_id       as ![CustomerID],
                 parent.technician.nameFirst            as ![TechnicianFirstName],
                 parent.technician.nameLast             as ![TechnicianLastName],
@@ -55,26 +56,26 @@ context views {
                 parent.technician.phone                as ![TechnicianPhone],
                 parent.customer_guid.SITE_GUID.country as ![CustomerCountry],
                 spare_part.part_number                 as ![PartNumber],
-                spare_part.description                 as ![SparPartDescription]
+                spare_part.description                 as ![SparePartDescription]
         };
 
     // Define Lazy Loading keyword 'mixin'
-    define view ![SparPartView] as
+    define view ![SparePartView] as
         select from data.SparePart
         mixin {
             TicketItems : Association to many ticketItemView
                               on TicketItems.PartNumber = $projection.PartNumber
         }
         into {
-            part_number as ![PartNumber],
-            description as ![Description],
-            price       as ![Price],
-            TicketItems as ![TicketItems]
+            key part_number as ![PartNumber],
+                description as ![Description],
+                price       as ![Price],
+                TicketItems as ![TicketItems]
 
         };
 
 
-    define view ![sparepartconsumptionView] as
+    define view ![sparePartConsumptionView] as
         select from data.SparePart as part {
             key part.part_number as ![PartNumber],
                 part.description as ![Description],
@@ -83,11 +84,11 @@ context views {
                     select count( * ) from operations.serviceTicketItem as Items
                     where
                         Items.spare_part.part_number = part.part_number
-                )                as ![ConsumptionCount],
+                )                as ![ConsumptionCount] : Integer,
         };
 
-    define view ![popularsparpartConsumptionView] as
-        select from sparepartconsumptionView {
+    define view ![popularSparePartConsumptionView] as
+        select from sparePartConsumptionView {
             key PartNumber,
                 Description,
                 Price,

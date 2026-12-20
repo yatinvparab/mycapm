@@ -7,7 +7,7 @@ using {Currency} from '@sap/cds/common';
 
 
 type AmountT : Decimal(15,2) @(
-    Semantic.amount.currencyCode : 'currency_code'
+    Semantics.amount.currencyCode : 'currency_code'
 );
 
 aspect Amount {

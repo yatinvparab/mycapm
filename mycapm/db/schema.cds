@@ -37,8 +37,8 @@ context coreBusiness {
             active_to   : Date;
             latitude    : Decimal(9, 6);
             longitude   : Decimal(9, 6);
-            customer    : Association to one Customer
-                              on customer.SITE_GUID = $self;
+            customers   : Association to many Customer
+                              on customers.SITE_GUID = $self;
 
     }
 
@@ -55,7 +55,7 @@ context coreBusiness {
         language      : String(5);
         country       : Country;
         currency      : Currency;
-        amount        : Decimal(15, 2) @(Semantic.amount.currencycode: currency_code);
+        amount        : Decimal(15, 2) @(Semantics.amount.currencyCode: 'currency_code');
         accountNumber : String(15);
         bankId        : String(40);
         bankName      : String(255);
@@ -64,11 +64,12 @@ context coreBusiness {
     }
 
 
+    @assert.unique: {partNumber: [part_number]}
     entity SparePart {
         key NODE_KEY       : common.Guid;
-            part_number    : String(255)    @assert.unique;
+            part_number    : String(255);
             description    : localized String(255);
-            price          : Decimal(15, 2) @(Semantic.amount.currencycode: currency_code);
+            price          : Decimal(15, 2) @(Semantics.amount.currencyCode: 'currency_code');
             category       : String(255);
             customer       : Association to one Customer;
             tax_class_code : Integer;
@@ -83,7 +84,7 @@ context coreBusiness {
 
     entity PriorityCode {
         key code        : String(2);
-            descriotion : String(255);
+            description : String(255);
     }
 
 
