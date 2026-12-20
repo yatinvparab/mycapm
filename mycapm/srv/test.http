@@ -1,0 +1,2 @@
+### execute function
+http://localhost:4004/odata/v4/odataService/customFunction(name='Yatin')

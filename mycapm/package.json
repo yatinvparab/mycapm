@@ -1,0 +1,17 @@
+{
+  "name": "mycapm",
+  "version": "1.0.0",
+  "description": "A simple CAP project",
+  "type": "module",
+  "dependencies": {
+    "@sap/cds": "^10",
+    "express": "^4"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^3"
+  },
+  "scripts": {
+    "start": "cds-serve"
+  },
+  "private": true
+}
